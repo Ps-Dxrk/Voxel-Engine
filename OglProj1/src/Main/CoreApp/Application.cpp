@@ -14,6 +14,8 @@
 #include "Main/OpenGL/ElementBuffer.h"
 #include "Main/OpenGL/Shader/Shader.h"
 
+#include "Main/World/ChunkBatch.h"
+
 #include "EventSys/InputEvent.h"
 
 #include "Main/World/Camera.h"
@@ -31,7 +33,7 @@ namespace Dark {
 		CORE_LOG_INFO("Application Initialized!");
 
 		//Window
-		m_Window = Window::InitWindow("Voxel Engine", 960, 540, false);
+		m_Window = Window::InitWindow("Voxel Engine", 960, 540, true);
 		ASSERT(m_Window != NULL);
 
 		//Renderer Init
@@ -41,11 +43,7 @@ namespace Dark {
 		camera = std::make_unique<Dark::Camera>(0.0f, 0.0f, 1.0f, 0.1f, 0.1f);
 
 		//chunk
-		for (int i{}; i < 10; i++) {
-			for (int j{}; j < 10; j++) {
-				chunks.emplace_back(static_cast<float>(j), 0.0f, static_cast<float>(i));
-			}
-		}
+		chunkBatch = std::make_unique<ChunkBatch>(5, true, true);
 	}
 
 	Application::~Application() {
@@ -59,14 +57,12 @@ namespace Dark {
 
 		while (!m_Window->CheckClose()) {
 
-			Renderer::Clear({ 0.0f, 0.0f, 0.0f, 1.0f });
+			Renderer::Clear({ 0.529f, 0.808f, 0.980f, 1.0f });
 
 			camera->OnUpdate();
 
 			//glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-			for (Chunk& c : chunks) {
-				c.Render();
-			}
+			chunkBatch->Render();
 			//glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
 			//Window SwapBuffers;

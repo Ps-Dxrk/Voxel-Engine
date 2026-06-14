@@ -58,6 +58,7 @@
     <ClInclude Include="src\Main\World\Camera.h" />
     <ClInclude Include="src\Main\CoreApp\EventSys\InputEvent.h" />
     <ClInclude Include="src\Main\OpenGL\Texture\Texture.h" />
+    <ClInclude Include="src\Main\World\ChunkBatch.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Main\CoreApp\Application.cpp">
@@ -101,5 +102,6 @@
     <ClCompile Include="src\Main\World\Camera.cpp" />
     <ClCompile Include="src\Main\CoreApp\EventSys\InputEvent.cpp" />
     <ClCompile Include="src\Main\OpenGL\Texture\Texture.cpp" />
+    <ClCompile Include="src\Main\World\ChunkBatch.cpp" />
   </ItemGroup>
 </Project>

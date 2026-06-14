@@ -11,6 +11,12 @@
 
 namespace Dark {
 
+	static void winResizeCallBack(GLFWwindow* win, int Width, int Height) {
+
+		glViewport(0, 0, Width, Height);
+
+	}
+
 	static void winKeyCallBack(GLFWwindow* win, int key, int scancode, int action, int mod) {
 
 		if (action == GLFW_PRESS) {
@@ -102,6 +108,8 @@ namespace Dark {
 
 		glfwSetCursorPosCallback(const_cast<GLFWwindow*>(win->GetWindowPtr()), winMouseCurPosCallBack);
 		CORE_LOG_INFO("Window Input Event: CursorPos CallBack Set Successfully!");
+
+		glfwSetWindowSizeCallback(const_cast<GLFWwindow*>(win->GetWindowPtr()), winResizeCallBack);
 
 		return win;
 

@@ -65,4 +65,20 @@ namespace Dark{
         glm::vec2{0.0f, 0.0f}, glm::vec2{1.0f, 0.0f}, glm::vec2{1.0f, 1.0f}, glm::vec2{0.0f, 1.0f}
     };
 
+    std::vector<glm::ivec3> Cube::normals{
+
+        glm::ivec3{0, 0, 1}, //FRONT
+
+        glm::ivec3{0, 0, -1}, //BACK
+
+        glm::ivec3{-1, 0, 0}, //LEFT
+
+        glm::ivec3{1, 0, 0}, //RIGHT
+
+        glm::ivec3{0, 1, 0}, //TOP
+
+        glm::ivec3{0, -1, 0}, //BOTTOM
+
+    };
+
 }

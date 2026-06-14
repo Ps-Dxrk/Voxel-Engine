@@ -31,9 +31,9 @@ namespace Dark {
 
 		if (Input::GetKeyPress(GLFW_KEY_S)) m_pos -= flatFront * speed;
 
-		if (Input::GetKeyPress(GLFW_KEY_D)) m_pos += glm::cross(m_front, m_up) * speed;
+		if (Input::GetKeyPress(GLFW_KEY_D)) m_pos += glm::normalize(glm::cross(m_front, m_up)) * speed;
 		
-		if (Input::GetKeyPress(GLFW_KEY_A)) m_pos -= glm::cross(m_front, m_up) * speed;
+		if (Input::GetKeyPress(GLFW_KEY_A)) m_pos -= glm::normalize(glm::cross(m_front, m_up)) * speed;
 
 		if (Input::GetKeyPress(GLFW_KEY_SPACE)) m_pos.y += speed;
 

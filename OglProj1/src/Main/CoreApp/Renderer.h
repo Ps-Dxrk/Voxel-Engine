@@ -13,6 +13,12 @@ struct Color {
 
 namespace Dark {
 
+	struct Vertex {
+		glm::vec3 position;
+		glm::vec2 uv;
+		float texID;
+	};
+
 	class Renderer {
 
 		static inline glm::mat4 proj{};

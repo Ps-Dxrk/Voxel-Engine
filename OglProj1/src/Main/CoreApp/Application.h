@@ -2,7 +2,9 @@
 
 #include "Window.h"
 
-#include "Main/World/Chunk.h"
+#include "Main/World/ChunkBatch.h"
+
+#include "Main/World/Camera.h"
 
 namespace Dark {
 
@@ -21,7 +23,7 @@ namespace Dark {
 		std::unique_ptr<Dark::Camera> camera{};
 
 		//chunks
-		std::vector<Chunk> chunks{};
+		std::unique_ptr<ChunkBatch> chunkBatch{};
 
 	public:
 		Application();

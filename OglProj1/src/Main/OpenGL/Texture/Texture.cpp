@@ -10,10 +10,9 @@
 
 namespace Dark {
 
-	Texture::Texture(const std::string& FP)
-		: filePath(FP){
+	Texture::Texture(const std::string& FP) {
 
-		unsigned char* imageData{ ParseFile() };
+		unsigned char* imageData{ ParseFile(FP) };
 
 		if (imageData) {
 
@@ -43,31 +42,31 @@ namespace Dark {
 
 	}
 
-	void Texture::Bind(uint32_t texLoc = 0) {
+	void Texture::Bind(uint32_t texLoc) const {
 
 		glActiveTexture(GL_TEXTURE0 + texLoc);
 		glBindTexture(GL_TEXTURE_2D, m_RendererID);
 	}
 
-	void Texture::UnBind() {
+	void Texture::UnBind() const{
 
 		glBindTexture(GL_TEXTURE_2D, 0);
 
 	}
 
-	 unsigned char* Texture::ParseFile() {
+	 unsigned char* Texture::ParseFile(const std::string& FP) {
 
-		 if (filePath.empty()) return nullptr;
+		 if (FP.empty()) return nullptr;
 
 		 stbi_set_flip_vertically_on_load(1);
 
-		 unsigned char* data{ stbi_load(filePath.c_str(), &m_Width, &m_Height, &m_BPP, 4) };
+		 unsigned char* data{ stbi_load(FP.c_str(), &m_Width, &m_Height, &m_BPP, 4) };
 
 		 if (!data) {
 
 			 std::stringstream ss;
 
-			 ss << "Failed To Load Image! FilePath Given: " << filePath;
+			 ss << "Failed To Load Image! FilePath Given: " << FP;
 
 			 CORE_LOG_ERROR(ss.str());
 

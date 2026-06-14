@@ -1,24 +1,24 @@
 #pragma once
 
+#include "Main/CoreApp/Renderer.h"
+
 #include "Main/OpenGL/VertexArray.h"
 #include "Main/OpenGL/VertexBuffer.h"
 #include "Main/OpenGL/ElementBuffer.h"
 #include "Main/OpenGL/VertexBufferLayout.h"
 #include "Main/OpenGL/Shader/shader.h"
 
-namespace Dark {
+#include "Main/OpenGL/Texture/Texture.h"
 
-	struct Vertex {
-		glm::vec3 position;
-		glm::vec3 color;
-		glm::vec3 uv;
-		uint32_t texID;
-	};
+#include "VoxelData.h"
+
+namespace Dark {
 
 	enum class BlockType : uint8_t {
 		AIR = 0,
-		STONE,
-		GRASS
+		DIRT,
+		GRASS,
+		STONE
 	};
 
 	class Chunk
@@ -28,20 +28,15 @@ namespace Dark {
 
 		std::vector<BlockType> m_blocks{};
 
-		//opengl shit
-		std::unique_ptr<Dark::VertexArray> m_vao{};
-		std::unique_ptr<Dark::VertexBuffer> m_vbo{};
-		std::unique_ptr<Dark::ElementBuffer> m_ebo{};
-		std::unique_ptr<Dark::VertexBufferLayout> m_vbl{};
-		std::unique_ptr<Dark::Shader> m_shader{};
-
 		void GenTerrain();
-		void BuildMesh();
+
+		//helper function
+		void PushFaceVertex(Cube::Face face, float texID, const glm::vec3& blockWorldPos,
+			 std::vector<Vertex>& vertices, std::vector<uint32_t>& indices, int& vertexOffset);
 
 	public:
 		Chunk(float cx, float cy, float cz);
-
-		void Render();
+		void BuildMesh(std::vector<Vertex>& vertices, std::vector<uint32_t>& indices, int& vertexOffset);
 
 	};
 

@@ -161,6 +161,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\Main\World\ChunkBatch.h" />
     <ClInclude Include="src\Main\CoreApp\EventSys\InputEvent.h" />
     <ClInclude Include="src\Main\World\Camera.h" />
     <ClInclude Include="src\Main\CoreApp\Application.h" />
@@ -179,7 +180,9 @@
     <ClInclude Include="src\Main\OpenGL\Texture\Texture.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\Main\World\ChunkBatch.cpp" />
     <ClCompile Include="src\Main\CoreApp\EventSys\InputEvent.cpp" />
+    <ClCompile Include="src\Main\OpenGL\Texture\Texture.cpp" />
     <ClCompile Include="src\Main\World\Camera.cpp" />
     <ClCompile Include="src\Main\CoreApp\Application.cpp" />
     <ClCompile Include="src\Main\CoreApp\Log.cpp" />
@@ -201,7 +204,6 @@
     <ClCompile Include="src\pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="src\Main\OpenGL\Texture\Texture.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -7,8 +7,6 @@ namespace Dark {
 	private:
 		uint32_t m_RendererID{};
 
-		std::string filePath{};
-
 		int m_Width{}, m_Height{}, m_BPP{};
 
 	public:
@@ -16,12 +14,12 @@ namespace Dark {
 		Texture(const std::string& FP);
 		~Texture();
 
-		void Bind(uint32_t texLoc = 0);
-		void UnBind();
+		void Bind(uint32_t texLoc = 0) const;
+		void UnBind() const;
 
 	private:
 
-		unsigned char* ParseFile();
+		unsigned char* ParseFile(const std::string& FP);
 
 	};
 
