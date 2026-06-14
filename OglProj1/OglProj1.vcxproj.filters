@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Main">
+      <UniqueIdentifier>{4AF3887C-362A-8A0D-DF16-7010CB2C060F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main\CoreApp">
+      <UniqueIdentifier>{03A68CE0-EF08-1C85-988E-543B84D0E707}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main\OpenGL">
+      <UniqueIdentifier>{3EC5FDBD-AA7A-76B3-336F-708A9F236DB7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main\OpenGL\Shader">
+      <UniqueIdentifier>{24E33D4B-10C7-FEA0-7927-F9F3652AE922}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main\World">
+      <UniqueIdentifier>{815D90FE-6D15-D24B-D61C-ABA7C2F36C3C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Main\CoreApp\Application.h">
+      <Filter>Main\CoreApp</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\CoreApp\Log.h">
+      <Filter>Main\CoreApp</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\CoreApp\Renderer.h">
+      <Filter>Main\CoreApp</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\CoreApp\Window.h">
+      <Filter>Main\CoreApp</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\Error.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\OpenGL\ElementBuffer.h">
+      <Filter>Main\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\OpenGL\Shader\Shader.h">
+      <Filter>Main\OpenGL\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\OpenGL\VertexArray.h">
+      <Filter>Main\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\OpenGL\VertexBuffer.h">
+      <Filter>Main\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\OpenGL\VertexBufferLayout.h">
+      <Filter>Main\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\World\Chunk.h">
+      <Filter>Main\World</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main\World\VoxelData.h">
+      <Filter>Main\World</Filter>
+    </ClInclude>
+    <ClInclude Include="src\pch.h" />
+    <ClInclude Include="src\Main\World\Camera.h" />
+    <ClInclude Include="src\Main\CoreApp\EventSys\InputEvent.h" />
+    <ClInclude Include="src\Main\OpenGL\Texture\Texture.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Main\CoreApp\Application.cpp">
+      <Filter>Main\CoreApp</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\CoreApp\Log.cpp">
+      <Filter>Main\CoreApp</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\CoreApp\Renderer.cpp">
+      <Filter>Main\CoreApp</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\CoreApp\Window.cpp">
+      <Filter>Main\CoreApp</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\OpenGL\ElementBuffer.cpp">
+      <Filter>Main\OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\OpenGL\Shader\Shader.cpp">
+      <Filter>Main\OpenGL\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\OpenGL\VertexArray.cpp">
+      <Filter>Main\OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\OpenGL\VertexBuffer.cpp">
+      <Filter>Main\OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\OpenGL\VertexBufferLayout.cpp">
+      <Filter>Main\OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\World\Chunk.cpp">
+      <Filter>Main\World</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\World\VoxelData.cpp">
+      <Filter>Main\World</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main\main.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="src\glad.c" />
+    <ClCompile Include="src\pch.cpp" />
+    <ClCompile Include="src\Main\World\Camera.cpp" />
+    <ClCompile Include="src\Main\CoreApp\EventSys\InputEvent.cpp" />
+    <ClCompile Include="src\Main\OpenGL\Texture\Texture.cpp" />
+  </ItemGroup>
+</Project>
